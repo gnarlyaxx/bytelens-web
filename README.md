@@ -1,53 +1,79 @@
-# 📸 Bytelens
+<p align="center">
+  <img src="assets/bytelens_logo.jpg" alt="Bytelens — Digital Photography &amp; Videography Platform" width="220" />
+</p>
 
-![Bytelens Banner](https://img.shields.io/badge/Bytelens-Premium_Photography_Marketplace-5865F2?style=for-the-badge)
-![Discord](https://img.shields.io/badge/Discord-Integrated-7289DA?style=flat-square&logo=discord&logoColor=white)
-![Midtrans](https://img.shields.io/badge/Midtrans-Payment_Gateway-004481?style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=flat-square&logo=node.js)
-![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E?style=flat-square&logo=supabase)
+<h1 align="center">Bytelens</h1>
 
-**Bytelens** is a premium photography and videography marketplace platform created for an **Entrepreneurship EXPO**. It bridges the gap between creators and clients by integrating a seamless web interface, robust payment gateway, and an automated Discord bot ecosystem.
+<p align="center">
+  Digital Photography &amp; Videography Marketplace — Web SPA, Midtrans Snap Payment Gateway, Supabase Cloud, and Discord Bot v14 Automation.
+</p>
 
----
-
-## ✨ Key Features
-
-- 🛒 **Premium Marketplace**: Browse, purchase, and download high-resolution photos securely. Photos are protected with dynamic watermarks until purchased.
-- 💳 **Instant Payments**: Fully integrated with **Midtrans Payment Gateway**, supporting Virtual Accounts, QRIS, e-Wallets, and more.
-- 🤖 **Discord Bot Automation**:
-  - Automatically assigns exclusive roles upon successful payment.
-  - Allows users to create service invoices directly from Discord using `/createinvoice`.
-  - Real-time logging of server activities and voice channels.
-- 💬 **Integrated Ticketing System**: Clients can request photography or videography services through a structured Discord ticketing system.
-- ☁️ **Cloud Database**: Powered by Supabase for real-time data sync, user authentication, and transaction tracking.
+<p align="center">
+  <a href="https://bytelens.codeproject.site/">Live Demo</a> &middot;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
 ---
 
-## 🚀 Tech Stack
+## Overview
 
-- **Frontend**: HTML5, Vanilla JavaScript, Tailwind CSS
-- **Backend**: Node.js, Express.js
-- **Bot Engine**: Discord.js
-- **Database & Auth**: Supabase
-- **Payments**: Midtrans SDK
+**Bytelens** connects independent photographers and videographers with buyers and service clients in one platform. Creators publish watermark-protected photography, organize private originals in **My Vault**, and offer visual services backed by automated **Midtrans** checkout and **Discord** ticketing.
 
----
+## Core Features
 
-## 🛠️ Installation & Setup (Local)
+- **Curated Photography Marketplace**: Browse blurred previews in the gallery and inspect frames with dynamic watermark protection before purchasing the original file.
+- **My Vault (Personal Storage)**: Private creator vault backed by Supabase Storage (`vault-photos`) and PostgreSQL (`vault_photos`), supporting search, multi-select, deletion, and direct listing to the marketplace.
+- **Service Listings & Creator Profiles**: Photographers and videographers publish service packages, manage profile bios, link external portfolios/socials, and receive direct client messages.
+- **Instant Payments (Midtrans Snap)**: Supports QRIS, Virtual Accounts (BCA, Mandiri, BNI, BRI), and e-Wallets via `/api/create-transaction`, with server-side webhook verification at `/api/payment-notification`.
+- **Discord Bot Automation (Discord.js v14)**:
+  - Structured service ticketing system and storefront setup (`/setup-storefront`, `/setup-perks`, `/closeticket`).
+  - Admin-only `/createinvoice` slash command inside ticket channels generating unique `BL-<timestamp>-<hex>` Midtrans invoices.
+  - Real-time payment confirmation via Supabase Realtime (`transactions` table) with automatic **Exclusive** buyer role assignment.
+- **Editorial Dark / Light Interface**: Monochrome darkroom and warm stone-paper UI with uniform inline SVG icons and responsive desktop/mobile layout.
 
-1. **Clone the repository:**
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML5, Vanilla JavaScript (modular `js/`), Tailwind CSS |
+| Backend API | Node.js, Express.js v5 (`server.js`, `src/api/`) |
+| Bot Engine | Discord.js v14 (`src/bot/`) |
+| Database & Auth | Supabase (PostgreSQL with RLS, Auth, Storage, Realtime) |
+| Payment Gateway | Midtrans Snap SDK (`midtrans-client`) |
+
+## Project Structure
+
+```text
+bytelens-web/
+├── index.html              # Main web application (SPA)
+├── changelog.html          # Public release notes page
+├── server.js               # Entry point (Express API + Discord Bot)
+├── css/styles.css          # Custom animations, scrollbars, vault states
+├── js/                     # Modular frontend scripts (auth, gallery, myvault, payment, chat, profile, upload, theme)
+├── assets/                 # Official logo, icon mark, and gallery media
+└── src/
+    ├── api/                # REST endpoints (/api/create-transaction, /api/discord/create-invoice, /api/payment-notification)
+    ├── bot/                # Discord slash commands and event handlers
+    ├── config/             # Supabase, Midtrans, and guild constants
+    ├── services/           # Payment and Discord ticketing services
+    └── utils/              # Logging utilities
+```
+
+## Local Setup
+
+1. **Clone the repository**
    ```bash
    git clone https://github.com/gnarlyaxx/bytelens-web.git
    cd bytelens-web
    ```
 
-2. **Install dependencies:**
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Set up Environment Variables:**
-   Create a `.env` file in the root directory and add your credentials:
+3. **Configure environment variables**
+   Create a `.env` file in the project root (never commit secrets):
    ```env
    # Supabase
    SUPABASE_URL=your_supabase_url
@@ -57,6 +83,7 @@
    # Midtrans
    MIDTRANS_SERVER_KEY=your_midtrans_server_key
    MIDTRANS_CLIENT_KEY=your_midtrans_client_key
+   MIDTRANS_IS_PRODUCTION=false
 
    # Discord Bot
    DISCORD_BOT_TOKEN=your_bot_token
@@ -64,20 +91,21 @@
    DISCORD_GUILD_ID=your_guild_id
    ```
 
-4. **Run the Application:**
+4. **Deploy Discord slash commands (optional, first setup)**
+   ```bash
+   npm run deploy-commands
+   ```
+
+5. **Run the server**
    ```bash
    npm run dev
    ```
-   *The server will start at `http://localhost:3000`.*
+   The web app and REST API start at `http://localhost:3000`.
+
+## Authors
+
+- **[gnarlyaxx](https://github.com/gnarlyaxx)** — Owner / Lead Developer
+- **[Bilal](https://github.com/biaro1)** — Collaborator / Frontend Developer
 
 ---
-
-## 👥 Authors & Collaborators
-
-This project is proudly built and maintained by:
-
-- **[gnarlyaxx](https://github.com/gnarlyaxx)** (Owner / Developer)
-- **[Bilal](https://github.com/biaro1)** (Collaborator / Developer)
-
----
-*Created for the Entrepreneur EXPO.*
+Built for Entrepreneurship EXPO 2026.
