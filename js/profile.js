@@ -128,7 +128,7 @@
 
         const entries = Object.entries(links).filter(([, url]) => url && url.trim() !== '');
         if (entries.length === 0) {
-            profileSocialLinks.innerHTML = '<p class="text-sm text-slate-400 dark:text-slate-500 italic">No social links added yet.</p>';
+            profileSocialLinks.innerHTML = '<p class="text-sm text-neutral-500 italic">No social links added yet.</p>';
             return;
         }
 
@@ -137,9 +137,9 @@
             a.href = url;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
-            a.className = 'social-link-item flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-blue-500 dark:hover:text-blue-400 transition-all';
+            a.className = 'social-link-item flex items-center gap-3 px-4 py-3 rounded-xl bg-stone-100 dark:bg-neutral-800 hover:bg-stone-200/80 dark:hover:bg-neutral-700 text-neutral-800 dark:text-stone-200 hover:text-amber-600 dark:hover:text-amber-400 transition-colors';
             a.innerHTML = `
-                <span class="flex-shrink-0 w-9 h-9 rounded-lg bg-white dark:bg-slate-600 flex items-center justify-center shadow-sm">${socialIcons[platform] || socialIcons.website}</span>
+                <span class="flex-shrink-0 w-9 h-9 rounded-lg bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-700 flex items-center justify-center">${socialIcons[platform] || socialIcons.website}</span>
                 <span class="font-medium text-sm">${socialLabels[platform] || platform}</span>
                 <svg class="w-4 h-4 ml-auto opacity-40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             `;
@@ -153,14 +153,14 @@
         profilePhotoGrid.innerHTML = '';
 
         if (photos.length === 0) {
-            profilePhotoGrid.innerHTML = '<p class="col-span-full text-sm text-slate-400 dark:text-slate-500 italic text-center py-4">No photos uploaded yet.</p>';
+            profilePhotoGrid.innerHTML = '<p class="col-span-full text-sm text-neutral-500 italic text-center py-4">No photos uploaded yet.</p>';
             return;
         }
 
         photos.forEach((photo) => {
             const div = document.createElement('div');
-            div.className = 'aspect-square rounded-xl overflow-hidden cursor-pointer hover:opacity-80 transition-opacity';
-            div.innerHTML = `<img src="assets/images/${photo.filename}" alt="${photo.title}" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%231e293b%22 width=%22200%22 height=%22200%22/><text fill=%22%2394a3b8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22>No Image</text></svg>'">`;
+            div.className = 'aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity bg-stone-200 dark:bg-neutral-800';
+            div.innerHTML = `<img src="assets/images/${photo.filename}" alt="${photo.title}" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%23171717%22 width=%22200%22 height=%22200%22/><text fill=%22%23a3a3a3%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22>No Image</text></svg>'">`;
             profilePhotoGrid.appendChild(div);
         });
     }
@@ -206,7 +206,7 @@
         renderSocialLinks(currentProfileUser.socialLinks);
 
         cancelEdit();
-        showToast('Profile updated successfully! ✨', 'success');
+        showToast('Profile updated successfully.', 'success');
     }
 
     // --- Event Listeners ---

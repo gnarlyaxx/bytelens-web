@@ -269,18 +269,18 @@
             const sizeText = photo.file_size ? formatFileSize(photo.file_size) : '';
 
             return `
-                <div class="vault-photo-card ${selectClass} ${selectedClass} aspect-square bg-slate-100 dark:bg-slate-700 animate-vaultPhotoIn"
+                <div class="vault-photo-card ${selectClass} ${selectedClass} aspect-square bg-stone-200 dark:bg-neutral-800 animate-vaultPhotoIn"
                      style="animation-delay: ${i * 40}ms"
                      data-id="${photo.id}"
                      onclick="window.ByteLens._vaultCardClick('${photo.id}')">
                     <img src="${photo.url}" alt="${photo.title || photo.original_name}" class="w-full h-full object-cover" loading="lazy"
-                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%231e293b%22 width=%22200%22 height=%22200%22/><text fill=%22%2394a3b8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22>No Image</text></svg>'">
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect fill=%22%23171717%22 width=%22200%22 height=%22200%22/><text fill=%22%23a3a3a3%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22>No Image</text></svg>'">
                     <div class="vault-select-overlay"></div>
                     <div class="vault-checkbox">${checkIcon}</div>
                     ${statusBadge}
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-8">
                         <p class="text-white text-xs font-semibold truncate">${photo.title || photo.original_name}</p>
-                        <p class="text-white/50 text-[10px] mt-0.5">${sizeText}</p>
+                        <p class="text-white/60 text-[10px] mt-0.5">${sizeText}</p>
                     </div>
                 </div>
             `;
@@ -307,11 +307,11 @@
         if (isSelectMode) {
             vaultSelectActions.classList.remove('hidden');
             vaultSelectActions.classList.add('flex');
-            vaultSelectModeBtn.classList.add('border-blue-500', 'text-blue-500');
+            vaultSelectModeBtn.classList.add('border-amber-600', 'text-amber-600', 'dark:border-amber-500', 'dark:text-amber-400');
         } else {
             vaultSelectActions.classList.add('hidden');
             vaultSelectActions.classList.remove('flex');
-            vaultSelectModeBtn.classList.remove('border-blue-500', 'text-blue-500');
+            vaultSelectModeBtn.classList.remove('border-amber-600', 'text-amber-600', 'dark:border-amber-500', 'dark:text-amber-400');
         }
     }
 
@@ -403,10 +403,9 @@
             uploaded++;
         }
 
-        // Complete
         vaultUploadPercent.textContent = '100%';
         vaultUploadBar.style.width = '100%';
-        vaultUploadStatus.textContent = `✅ ${uploaded} photo${uploaded !== 1 ? 's' : ''} uploaded!`;
+        vaultUploadStatus.textContent = `${uploaded} photo${uploaded !== 1 ? 's' : ''} uploaded.`;
 
         setTimeout(() => {
             vaultUploadArea.classList.add('hidden');
@@ -414,7 +413,7 @@
         }, 2000);
 
         renderVault();
-        showToast(`${uploaded} photo${uploaded !== 1 ? 's' : ''} added to your vault! 🎉`, 'success');
+        showToast(`${uploaded} photo${uploaded !== 1 ? 's' : ''} added to your vault.`, 'success');
         vaultFileInput.value = '';
     }
 
@@ -451,7 +450,7 @@
         selectedIds.clear();
         updateSelectUI();
         renderVault();
-        showToast(`${count} photo${count !== 1 ? 's' : ''} deleted. 🗑️`, 'info');
+        showToast(`${count} photo${count !== 1 ? 's' : ''} deleted.`, 'info');
     }
 
     // =============================================
@@ -467,9 +466,8 @@
         const selected = vaultPhotos.filter(p => selectedIds.has(p.id));
         vaultSellCount.textContent = `${selected.length} photo${selected.length !== 1 ? 's' : ''} selected`;
 
-        // Render preview thumbnails
         vaultSellPreview.innerHTML = selected.map(p => `
-            <img src="${p.url}" alt="${p.title}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0 border-2 border-slate-200 dark:border-slate-600">
+            <img src="${p.url}" alt="${p.title}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0 border border-stone-200 dark:border-neutral-700">
         `).join('');
 
         vaultSellTitle.value = selected.length === 1 ? (selected[0].title || '') : '';
@@ -519,7 +517,7 @@
         // Refresh main gallery
         if (window.ByteLens.initGallery) window.ByteLens.initGallery();
 
-        showToast(`${selected.length} photo${selected.length !== 1 ? 's' : ''} published to marketplace! 🚀`, 'success');
+        showToast(`${selected.length} photo${selected.length !== 1 ? 's' : ''} published to marketplace.`, 'success');
     }
 
     // =============================================
@@ -552,14 +550,14 @@
     if (vaultScrollArea) {
         vaultScrollArea.addEventListener('dragover', (e) => {
             e.preventDefault();
-            vaultScrollArea.classList.add('ring-2', 'ring-blue-500', 'ring-inset');
+            vaultScrollArea.classList.add('ring-2', 'ring-amber-600', 'ring-inset');
         });
         vaultScrollArea.addEventListener('dragleave', () => {
-            vaultScrollArea.classList.remove('ring-2', 'ring-blue-500', 'ring-inset');
+            vaultScrollArea.classList.remove('ring-2', 'ring-amber-600', 'ring-inset');
         });
         vaultScrollArea.addEventListener('drop', (e) => {
             e.preventDefault();
-            vaultScrollArea.classList.remove('ring-2', 'ring-blue-500', 'ring-inset');
+            vaultScrollArea.classList.remove('ring-2', 'ring-amber-600', 'ring-inset');
             const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
             if (files.length > 0) handleFileUpload(files);
         });

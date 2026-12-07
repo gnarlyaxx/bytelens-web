@@ -1,40 +1,34 @@
-// ============================================================
-// ByteLens — Shared Utilities
-// ============================================================
-
-// --- Toast Notification System ---
 function showToast(message, type = 'info') {
-    // Remove existing toast if any
     const existing = document.getElementById('bytelens-toast');
     if (existing) existing.remove();
 
     const toast = document.createElement('div');
     toast.id = 'bytelens-toast';
 
-    const colors = {
-        success: 'from-green-500 to-emerald-600',
-        error: 'from-red-500 to-rose-600',
-        info: 'from-blue-500 to-indigo-600',
-        warning: 'from-amber-500 to-orange-600',
+    const styles = {
+        success: 'bg-emerald-900 border-emerald-700 text-emerald-50',
+        error: 'bg-red-900 border-red-700 text-red-50',
+        info: 'bg-neutral-900 border-neutral-700 text-stone-100',
+        warning: 'bg-amber-900 border-amber-700 text-amber-50',
     };
 
     const icons = {
-        success: '✓',
-        error: '✕',
-        info: 'ℹ',
-        warning: '⚠',
+        success:
+            '<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>',
+        error:
+            '<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6m0-6l6 6"/></svg>',
+        info:
+            '<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>',
+        warning:
+            '<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>',
     };
 
-    toast.className = `fixed top-6 right-6 z-[200] flex items-center gap-3 px-6 py-4 rounded-2xl text-white font-semibold shadow-2xl bg-gradient-to-r ${colors[type] || colors.info} transform translate-x-full transition-transform duration-500 ease-out`;
+    toast.className = `fixed top-6 right-6 z-[200] flex items-center gap-3 px-5 py-3.5 rounded-xl border text-sm font-medium shadow-xl ${styles[type] || styles.info} transform translate-x-full transition-transform duration-300 ease-out`;
 
-    toast.innerHTML = `
-        <span class="text-xl">${icons[type] || icons.info}</span>
-        <span>${message}</span>
-    `;
+    toast.innerHTML = `${icons[type] || icons.info}<span>${message}</span>`;
 
     document.body.appendChild(toast);
 
-    // Slide in
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             toast.classList.remove('translate-x-full');
@@ -42,19 +36,16 @@ function showToast(message, type = 'info') {
         });
     });
 
-    // Auto dismiss
     setTimeout(() => {
         toast.classList.remove('translate-x-0');
         toast.classList.add('translate-x-full');
-        setTimeout(() => toast.remove(), 500);
+        setTimeout(() => toast.remove(), 350);
     }, 3500);
 }
 
-// --- Modal Helper Functions ---
 function showModal(modal) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-    // Force reflow before adding transition class
     void modal.offsetWidth;
     requestAnimationFrame(() => {
         modal.classList.remove('opacity-0');
@@ -67,11 +58,10 @@ function hideModal(modal) {
     setTimeout(() => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
-    }, 300);
+    }, 200);
     document.body.style.overflow = '';
 }
 
-// Expose globally
 window.ByteLens.showToast = showToast;
 window.ByteLens.showModal = showModal;
 window.ByteLens.hideModal = hideModal;

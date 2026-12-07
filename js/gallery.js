@@ -46,7 +46,7 @@
             photos.forEach((photo, index) => {
                 const card = document.createElement('div');
                 card.className =
-                    'relative rounded-2xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 aspect-[4/5] group';
+                    'relative rounded-xl overflow-hidden cursor-pointer bg-stone-200 dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 hover:-translate-y-0.5 transition-all duration-300 aspect-[4/5] group';
                 card.style.animationDelay = `${index * 80}ms`;
                 card.classList.add('animate-fadeInUp');
                 card.onclick = () => openPhotoModal(photo);
@@ -57,12 +57,12 @@
                     <img src="${imgSrc}" alt="${photo.title}"
                          class="w-full h-full object-cover blur-sm group-hover:blur-none transition-all duration-500 group-hover:scale-105"
                          loading="lazy"
-                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%231e293b%22 width=%22400%22 height=%22500%22/><text fill=%22%2394a3b8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2220%22>Image Not Found</text></svg>'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><rect fill=%22%23171717%22 width=%22400%22 height=%22500%22/><text fill=%22%23a3a3a3%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2220%22>Image Not Found</text></svg>'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                        <h3 class="text-white font-bold text-lg truncate">${photo.title}</h3>
-                        <p class="text-white/70 text-sm cursor-pointer hover:text-blue-300 transition-colors" onclick="event.stopPropagation(); window.ByteLens.openProfile('${photo.author}')">${photo.author}</p>
-                        <p class="text-blue-300 font-bold mt-1">Rp ${new Intl.NumberFormat('id-ID').format(photo.price)}</p>
+                        <h3 class="text-white font-bold text-base truncate">${photo.title}</h3>
+                        <p class="text-stone-300 text-sm cursor-pointer hover:text-amber-400 transition-colors" onclick="event.stopPropagation(); window.ByteLens.openProfile('${photo.author}')">${photo.author}</p>
+                        <p class="text-amber-400 font-semibold text-sm mt-1">Rp ${new Intl.NumberFormat('id-ID').format(photo.price)}</p>
                     </div>
                 `;
 
@@ -71,7 +71,7 @@
         } catch (err) {
             console.error('Gallery initialization error:', err);
             galleryGrid.innerHTML =
-                '<p class="col-span-full text-center py-10 text-slate-500 dark:text-slate-400">Gagal memuat galeri. Silakan refresh halaman.</p>';
+                '<p class="col-span-full text-center py-10 text-neutral-500 dark:text-neutral-400">Gagal memuat galeri. Silakan refresh halaman.</p>';
         }
     }
 
@@ -82,7 +82,7 @@
         photoDetailImg.src = imgSrc;
         photoDetailImg.onerror = function () {
             this.src =
-                'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22><rect fill=%22%231e293b%22 width=%22800%22 height=%22600%22/><text fill=%22%2394a3b8%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2224%22>Image Not Found</text></svg>';
+                'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22><rect fill=%22%23171717%22 width=%22800%22 height=%22600%22/><text fill=%22%23a3a3a3%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2224%22>Image Not Found</text></svg>';
         };
 
         photoWatermark.innerHTML = Array(15)
@@ -95,11 +95,10 @@
         photoAuthor.textContent = photo.author;
         photoPrice.textContent = `Rp ${new Intl.NumberFormat('id-ID').format(photo.price)}`;
 
-        // Make author clickable in photo modal
-        photoAuthor.classList.add('cursor-pointer', 'hover:text-blue-400', 'transition-colors');
+        photoAuthor.classList.add('cursor-pointer', 'hover:text-amber-500', 'transition-colors');
         photoAuthor.onclick = () => {
             closePhotoModal();
-            setTimeout(() => window.ByteLens.openProfile(photo.author), 350);
+            setTimeout(() => window.ByteLens.openProfile(photo.author), 250);
         };
 
         showModal(photoModal);
@@ -111,9 +110,8 @@
 
     closePhotoModalBtn.addEventListener('click', closePhotoModal);
 
-    // --- Purchase Button ---
-    let currentPhoto = null; // Track which photo is open
-    const purchaseBtn = photoModal?.querySelector('.bg-blue-500');
+    let currentPhoto = null;
+    const purchaseBtn = document.getElementById('btnPurchaseOriginal');
     if (purchaseBtn) {
         purchaseBtn.addEventListener('click', () => {
             if (!window.ByteLens.isLoggedIn) {
