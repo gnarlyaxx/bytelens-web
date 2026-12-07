@@ -31,7 +31,7 @@
         script.setAttribute('data-client-key', midtransClientKey);
         script.onload = () => {
             isSnapReady = true;
-            console.log('✅ Midtrans Snap loaded successfully.');
+            console.log('Midtrans Snap loaded successfully.');
         };
         script.onerror = () => {
             console.warn('Failed to load Midtrans Snap script.');
@@ -49,9 +49,8 @@
         const user = window.ByteLens.currentUser;
         const orderId = `BL-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`;
 
-        // If Snap is not ready, show demo mode
         if (!isSnapReady) {
-            showToast('Payment system in demo mode. Configure Midtrans keys to enable. 🔧', 'info');
+            showToast('Payment system in demo mode. Configure Midtrans keys to enable.', 'info');
             return;
         }
 
@@ -77,21 +76,19 @@
                 throw new Error('Failed to get payment token');
             }
 
-            // Open Midtrans Snap popup
             window.snap.pay(data.token, {
                 onSuccess: function (result) {
                     console.log('Payment success:', result);
-                    showToast('🎉 Payment successful! Your photo is ready for download.', 'success');
-                    // Close the photo modal
+                    showToast('Payment successful. Your photo is ready for download.', 'success');
                     if (window.ByteLens.closePhotoModal) window.ByteLens.closePhotoModal();
                 },
                 onPending: function (result) {
                     console.log('Payment pending:', result);
-                    showToast('⏳ Payment pending. Please complete your payment.', 'warning');
+                    showToast('Payment pending. Please complete your payment.', 'warning');
                 },
                 onError: function (result) {
                     console.error('Payment error:', result);
-                    showToast('❌ Payment failed. Please try again.', 'error');
+                    showToast('Payment failed. Please try again.', 'error');
                 },
                 onClose: function () {
                     console.log('Payment popup closed.');

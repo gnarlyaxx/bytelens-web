@@ -24,13 +24,12 @@
     let activeConversation = null;
     let isChatOpen = false;
 
-    // --- Demo Auto-Reply Messages ---
     const autoReplies = [
-        'Hi! Terima kasih sudah menghubungi saya 😊',
-        'Foto tersebut masih available, silakan langsung order ya!',
+        'Hi! Terima kasih sudah menghubungi saya.',
+        'Foto tersebut masih available, silakan langsung order ya.',
         'Boleh, bisa saya bantu. Ada yang mau ditanyakan lagi?',
-        'Terima kasih! Saya kirimkan file aslinya setelah pembayaran ya 📸',
-        'Sip, noted! Saya follow up nanti ya 👍',
+        'Terima kasih, file aslinya akan langsung tersedia setelah pembayaran terverifikasi.',
+        'Baik, noted. Saya follow up segera.',
     ];
 
     // --- Load/Save from localStorage ---
@@ -152,16 +151,17 @@
         const entries = Object.entries(conversations);
         if (entries.length === 0) {
             chatConversationList.innerHTML = `
-                <div class="flex flex-col items-center justify-center h-64 text-slate-400 dark:text-slate-500">
-                    <div class="text-5xl mb-4">💬</div>
-                    <p class="font-medium">No conversations yet</p>
-                    <p class="text-sm mt-1">Start chatting from a seller's profile</p>
+                <div class="flex flex-col items-center justify-center h-64 text-neutral-500">
+                    <div class="w-12 h-12 rounded-xl bg-stone-100 dark:bg-neutral-800 flex items-center justify-center mb-3.5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    </div>
+                    <p class="font-medium text-sm">No conversations yet</p>
+                    <p class="text-xs mt-1">Start chatting from a creator's profile</p>
                 </div>
             `;
             return;
         }
 
-        // Sort by last activity
         entries.sort((a, b) => new Date(b[1].lastActivity) - new Date(a[1].lastActivity));
 
         entries.forEach(([id, conv]) => {
@@ -171,18 +171,18 @@
             const timeStr = lastMsg ? formatTime(lastMsg.timestamp) : '';
 
             const div = document.createElement('div');
-            div.className = 'flex items-center gap-3 p-4 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors';
+            div.className = 'flex items-center gap-3 p-3.5 rounded-xl cursor-pointer hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors';
             div.onclick = () => openConversation(id);
             div.innerHTML = `
-                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0 shadow-md">${initial}</div>
+                <div class="w-10 h-10 rounded-lg bg-neutral-900 dark:bg-stone-100 text-white dark:text-neutral-950 flex items-center justify-center font-bold text-sm flex-shrink-0">${initial}</div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between">
                         <span class="font-semibold text-sm truncate">${conv.recipientName}</span>
-                        <span class="text-xs text-slate-400 flex-shrink-0">${timeStr}</span>
+                        <span class="text-xs text-neutral-400 flex-shrink-0">${timeStr}</span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${lastMsg ? lastMsg.text : 'Start a conversation...'}</p>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">${lastMsg ? lastMsg.text : 'Start a conversation...'}</p>
                 </div>
-                ${unread > 0 ? `<span class="w-5 h-5 rounded-full bg-blue-500 text-white text-xs flex items-center justify-center font-bold flex-shrink-0">${unread}</span>` : ''}
+                ${unread > 0 ? `<span class="w-5 h-5 rounded-full bg-amber-600 text-white text-xs flex items-center justify-center font-bold flex-shrink-0">${unread}</span>` : ''}
             `;
             chatConversationList.appendChild(div);
         });
@@ -222,9 +222,11 @@
 
         if (conv.messages.length === 0) {
             chatMessages.innerHTML = `
-                <div class="flex flex-col items-center justify-center h-full text-slate-400 dark:text-slate-500 py-12">
-                    <div class="text-4xl mb-3">👋</div>
-                    <p class="text-sm">Say hello to ${conv.recipientName}!</p>
+                <div class="flex flex-col items-center justify-center h-full text-neutral-500 py-12">
+                    <div class="w-11 h-11 rounded-xl bg-stone-100 dark:bg-neutral-800 flex items-center justify-center mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <p class="text-sm">Start a conversation with ${conv.recipientName}</p>
                 </div>
             `;
             return;
@@ -235,9 +237,9 @@
             const bubble = document.createElement('div');
             bubble.className = `flex ${isMine ? 'justify-end' : 'justify-start'} animate-messageIn`;
             bubble.innerHTML = `
-                <div class="max-w-[80%] px-4 py-2.5 rounded-2xl ${isMine ? 'bg-blue-500 text-white rounded-br-md' : 'bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-bl-md'}">
+                <div class="max-w-[80%] px-4 py-2.5 rounded-xl ${isMine ? 'bg-neutral-950 text-white dark:bg-stone-100 dark:text-neutral-950 rounded-br-sm' : 'bg-stone-100 dark:bg-neutral-800 text-neutral-800 dark:text-stone-200 rounded-bl-sm'}">
                     <p class="text-sm leading-relaxed">${escapeHtml(msg.text)}</p>
-                    <p class="text-[10px] mt-1 ${isMine ? 'text-blue-200' : 'text-slate-400 dark:text-slate-500'} text-right">${formatTime(msg.timestamp)}</p>
+                    <p class="text-[10px] mt-1 ${isMine ? 'opacity-60' : 'text-neutral-400'} text-right">${formatTime(msg.timestamp)}</p>
                 </div>
             `;
             chatMessages.appendChild(bubble);
@@ -316,10 +318,10 @@
         typing.id = 'typingIndicator';
         typing.className = 'flex justify-start animate-messageIn';
         typing.innerHTML = `
-            <div class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 rounded-bl-md flex items-center gap-1.5">
-                <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
-                <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
-                <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
+            <div class="px-4 py-3 rounded-xl bg-stone-100 dark:bg-neutral-800 rounded-bl-sm flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-neutral-400 typing-dot"></div>
+                <div class="w-2 h-2 rounded-full bg-neutral-400 typing-dot"></div>
+                <div class="w-2 h-2 rounded-full bg-neutral-400 typing-dot"></div>
             </div>
         `;
         chatMessages.appendChild(typing);

@@ -65,7 +65,7 @@ window.ByteLens.demoProfiles = {
         userId: '@neonshooter',
         name: 'Neon Shooter',
         email: 'neon@bytelens.com',
-        bio: 'Urban photographer specializing in cyberpunk aesthetics and neon-lit cityscapes. Based in Tokyo. 📸✨',
+        bio: 'Urban photographer specializing in nocturnal cityscapes and architectural lighting. Based in Tokyo.',
         socialLinks: {
             instagram: 'https://instagram.com/neonshooter',
             twitter: 'https://x.com/neonshooter',
@@ -78,7 +78,7 @@ window.ByteLens.demoProfiles = {
         userId: '@wildlens',
         name: 'Wild Lens',
         email: 'wild@bytelens.com',
-        bio: 'Landscape & nature photographer. Chasing golden hours across mountains and valleys. 🏔️🌅',
+        bio: 'Landscape and nature photographer documenting alpine light across mountains and valleys.',
         socialLinks: {
             instagram: 'https://instagram.com/wildlens',
             twitter: '',
@@ -91,7 +91,7 @@ window.ByteLens.demoProfiles = {
         userId: '@macroworld',
         name: 'Macro World',
         email: 'macro@bytelens.com',
-        bio: 'Exploring the tiny universe through macro photography. Every detail tells a story. 🔬🌸',
+        bio: 'Botanical and macro photographer focused on fine texture, natural color, and close-up detail.',
         socialLinks: {
             instagram: 'https://instagram.com/macroworld',
             twitter: 'https://x.com/macroworld',
@@ -104,7 +104,7 @@ window.ByteLens.demoProfiles = {
         userId: '@streetframe',
         name: 'Street Frame',
         email: 'street@bytelens.com',
-        bio: 'Documentary & street photographer. Capturing raw moments of everyday life in Asia. 🎞️🗼',
+        bio: 'Documentary and street photographer capturing candid moments of everyday life across Asia.',
         socialLinks: {
             instagram: 'https://instagram.com/streetframe',
             twitter: 'https://x.com/streetframe',
