@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Changelog | Bytelens</title>
+    <link rel="icon" type="image/png" href="assets/icons/bytelens-mark.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,9 +25,12 @@
 <body class="bg-stone-50 dark:bg-[#0D0D0D] text-neutral-900 dark:text-stone-100 antialiased p-6 sm:p-10">
     <div class="max-w-3xl mx-auto">
         <div class="flex items-center justify-between pb-6 mb-8 border-b border-stone-200 dark:border-neutral-800">
-            <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-500 mb-1.5">Bytelens Releases</p>
-                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-stone-100">Changelog</h1>
+            <div class="flex items-center gap-3.5">
+                <img src="assets/icons/bytelens-mark.png" alt="Bytelens" class="w-10 h-10 rounded-full object-contain">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-500 mb-0.5">Bytelens Releases</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-stone-100">Changelog</h1>
+                </div>
             </div>
             <a href="/" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border border-stone-300 dark:border-neutral-700 hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -35,6 +39,18 @@
                 <span>Back to Home</span>
             </a>
         </div>
+
+        <article class="mb-8 border-b border-stone-200 dark:border-neutral-800 pb-8">
+            <div class="flex items-baseline gap-3 mb-3">
+                <h2 class="text-2xl font-bold">v1.1.1</h2>
+                <span class="text-sm text-neutral-500 dark:text-neutral-400">2026-12-07</span>
+            </div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-500 mt-4 mb-2.5">Changed</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-300">
+                <li>Integrated the official Bytelens logo mark into the navbar, welcome modal, changelog header, and browser favicon.</li>
+                <li>Updated <code class="px-1.5 py-0.5 rounded bg-stone-200 dark:bg-neutral-800 text-xs">README.md</code> with the official Bytelens logo, project structure, and current feature overview.</li>
+            </ul>
+        </article>
 
         <article class="mb-8 border-b border-stone-200 dark:border-neutral-800 pb-8">
             <div class="flex items-baseline gap-3 mb-3">
